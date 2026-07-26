@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — BlockBite</title>
+  <link rel="stylesheet" href="css/style.css?v=10" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
+    <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="cart.html">Cart <span class="cart-badge">0</span></a></li>
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Log in to your BlockBite account</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" id="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <div class="form-row-spread">
+            <label>Password</label>
+            <a href="#" id="forgotLink" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="password-wrapper">
+            <input type="password" class="form-control" id="password" required placeholder="••••••••" />
+            <button type="button" class="password-toggle" aria-label="Show password">
+              <i data-lucide="eye" class="icon-sm"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Verify you're human</label>
+          <div id="hcaptcha-login"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
+      </form>
+
+      <div style="text-align:center; margin:1.5rem 0; color:var(--text-muted);">— or —</div>
+
+      <button id="walletLogin" class="btn btn-secondary btn-block">
+        <i data-lucide="wallet" class="icon-sm"></i> Connect Wallet to Login
+      </button>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="register.html">Sign up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal">
+      <h3><i data-lucide="key-round"></i> Reset Password</h3>
+      <p style="color:var(--text-muted); margin-bottom:1.25rem;">
+        Enter your email and we'll send you a link to reset your password.
+      </p>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="forgotEmail" class="form-control" placeholder="you@example.com" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="forgotCancel">Cancel</button>
+        <button class="btn btn-primary" id="forgotSubmit">
+          <i data-lucide="mail" class="icon-sm"></i> Send Reset Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <i data-lucide="utensils-crossed"></i> BlockBite
+        </a>
+        <p class="footer-tagline">
+          Decentralized food ordering powered by blockchain. Pay with crypto, eat with confidence — no middlemen, no surprises.
+        </p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter" class="icon-sm"></i></a>
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram" class="icon-sm"></i></a>
+          <a href="#" aria-label="GitHub"><i data-lucide="github" class="icon-sm"></i></a>
+          <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin" class="icon-sm"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">My Orders</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Sign Up</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Powered By</h4>
+        <div class="footer-tech">
+          <span><i data-lucide="link-2" class="icon-sm"></i> Ethereum</span>
+          <span><i data-lucide="file-signature" class="icon-sm"></i> Solidity</span>
+          <span><i data-lucide="globe" class="icon-sm"></i> IPFS</span>
+          <span><i data-lucide="flame" class="icon-sm"></i> Firebase</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <strong>BlockBite</strong> — A Final Year Project in Blockchain &amp; Smart Contract Technology</p>
+      <p class="footer-made">Made with <i data-lucide="heart" class="icon-xs"></i> for decentralized food ordering</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js?v=10"></script>
+  <script src="js/data.js?v=10"></script>
+  <script src="js/networks.js?v=10"></script>
+  <script src="js/web3.js?v=10"></script>
+  <script src="js/pricing.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
+  <script>
+    const HCaptchaConfig = { siteKey: 'ad46eb8e-a752-40c6-a2e6-7518f3b03c3e' };
+  </script>
+  <script src="js/captcha.js?v=10"></script>
+  <script src="js/auth.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order History — BlockBite</title>
+  <link rel="stylesheet" href="css/style.css?v=10" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo"><i data-lucide="utensils-crossed"></i> BlockBite</a>
+    <button class="menu-toggle" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="cart.html">Cart <span class="cart-badge">0</span></a></li>
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li id="navAuth"><a href="login.html" class="btn btn-primary btn-sm">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">My Orders</h1>
+    <p class="page-subtitle">Track your recent orders and transaction hashes.</p>
+
+    <div id="ordersList"></div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <i data-lucide="utensils-crossed"></i> BlockBite
+        </a>
+        <p class="footer-tagline">
+          Decentralized food ordering powered by blockchain. Pay with crypto, eat with confidence — no middlemen, no surprises.
+        </p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter" class="icon-sm"></i></a>
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram" class="icon-sm"></i></a>
+          <a href="#" aria-label="GitHub"><i data-lucide="github" class="icon-sm"></i></a>
+          <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin" class="icon-sm"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">My Orders</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="login.html">Login</a>
+        <a href="register.html">Sign Up</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Powered By</h4>
+        <div class="footer-tech">
+          <span><i data-lucide="link-2" class="icon-sm"></i> Ethereum</span>
+          <span><i data-lucide="file-signature" class="icon-sm"></i> Solidity</span>
+          <span><i data-lucide="globe" class="icon-sm"></i> IPFS</span>
+          <span><i data-lucide="flame" class="icon-sm"></i> Firebase</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <strong>BlockBite</strong> — A Final Year Project in Blockchain &amp; Smart Contract Technology</p>
+      <p class="footer-made">Made with <i data-lucide="heart" class="icon-xs"></i> for decentralized food ordering</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js?v=10"></script>
+  <script src="js/data.js?v=10"></script>
+  <script src="js/networks.js?v=10"></script>
+  <script src="js/web3.js?v=10"></script>
+  <script src="js/pricing.js?v=10"></script>
+  <script src="js/db.js?v=10"></script>
+  <script src="js/notifications.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
+  <script src="js/orders.js?v=10"></script>
+</body>
+</html>
